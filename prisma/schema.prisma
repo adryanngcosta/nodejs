@@ -25,7 +25,7 @@ model Product {
   description String?
   movements   Movement[]
   price       Decimal  @db.Decimal(10, 2)
-  stock       Int
+  stock       Int?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   deletedAt   DateTime?
