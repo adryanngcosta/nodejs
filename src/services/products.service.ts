@@ -1,6 +1,5 @@
 import { prisma } from "../lib/prisma";
 
-
 type ProductData = {
   name: string;
   description?: string;
@@ -22,8 +21,8 @@ export const createProduct = async (dataProduct: ProductData) => {
       name: dataProduct.name,
       description: dataProduct.description,
       price: dataProduct.price,
-      stock: dataProduct.stock
-    }
+      stock: dataProduct.stock,
+    },
   });
 
   return newProduct;
