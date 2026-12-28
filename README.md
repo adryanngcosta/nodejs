@@ -1,17 +1,18 @@
 # Lab08 API
 
-Projeto desenvolvido no Lab08 da comunidade Juniando. API em Node.js + Express + TypeScript, com Prisma (MongoDB).
+Projeto desenvolvido no Lab08 da comunidade Juniando. API em Node.js + Express + TypeScript, com Prisma (PostgreSQL).
 
 ## Requisitos
 
 - Node.js 20+
-- Uma instância MongoDB (Atlas ou local)
+- Uma instância PostgreSQL (local ou hospedada)
 
 ## Como rodar
 
 ```bash
 npm install
 cp .env.example .env   # preencha as variáveis
+npx prisma generate    # gera o client do Prisma em generated/prisma
 npm run dev
 ```
 
@@ -24,7 +25,7 @@ Veja [`.env.example`](./.env.example).
 | Variável             | Descrição                         |
 | -------------------- | --------------------------------- |
 | `PORT`               | Porta do servidor (padrão `3001`) |
-| `DATABASE_URL`       | String de conexão do MongoDB      |
+| `DIRECT_URL`         | String de conexão do PostgreSQL   |
 | `JWT_SECRET`         | Segredo do access token           |
 | `JWT_REFRESH_SECRET` | Segredo do refresh token          |
 
