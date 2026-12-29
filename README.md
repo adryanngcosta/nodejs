@@ -22,12 +22,11 @@ A API sobe em `http://localhost:3001` (ou na `PORT` definida no `.env`).
 
 Veja [`.env.example`](./.env.example).
 
-| Variável             | Descrição                         |
-| -------------------- | --------------------------------- |
-| `PORT`               | Porta do servidor (padrão `3001`) |
-| `DIRECT_URL`         | String de conexão do PostgreSQL   |
-| `JWT_SECRET`         | Segredo do access token           |
-| `JWT_REFRESH_SECRET` | Segredo do refresh token          |
+| Variável         | Descrição                         |
+| ---------------- | --------------------------------- |
+| `PORT`           | Porta do servidor (padrão `3001`) |
+| `DIRECT_URL`     | String de conexão do PostgreSQL   |
+| `JWT_PUBLIC_KEY` | Chave pública (RS256) do JWT      |
 
 ## Documentação da API (Swagger)
 
