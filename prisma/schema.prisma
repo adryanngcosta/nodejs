@@ -20,37 +20,41 @@ enum typeMovement {
 }
 
 model Product {
-  id          String   @id @default(uuid())
-  name        String   
+  id          String     @id @default(uuid())
+  name        String
+  sku         String
   description String?
   movements   Movement[]
-  price       Decimal  @db.Decimal(10, 2)
-  stock       Int
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  price       Decimal    @db.Decimal(10, 2)
+  stock       Int?
+  minStock    Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
   deletedAt   DateTime?
   clientId    String
   businessId  String
   categoryId  String
-  category    Category @relation(fields: [categoryId], references: [id])
+  category    Category   @relation(fields: [categoryId], references: [id])
+
+  @@unique([businessId, sku])
 }
 
 model Category {
-  id          String   @id @default(uuid())
-  name        String   @unique
+  id          String    @id @default(uuid())
+  name        String    @unique
   description String?
   businessId  String
   products    Product[]
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 }
 
 model Movement {
-  id          String   @id @default(uuid())
-  productId   String
-  product     Product  @relation(fields: [productId], references: [id])
-  quantity    Int
-  type        typeMovement
-  createdAt   DateTime @default(now())
+  id        String       @id @default(uuid())
+  productId String
+  product   Product      @relation(fields: [productId], references: [id])
+  quantity  Int
+  type      typeMovement
+  createdAt DateTime     @default(now())
 }
